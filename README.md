@@ -22,7 +22,7 @@ Upon being seated, clothing colour of all present and observable commuters to be
 
 Individuals with no choice in clothing, e.g. students in uniform, bus drivers, police officers, uniformed staff such as shopworkers, not to be counted if outermost layer is a component of their uniform.
 
-#### Example Table:
+#### Example Tally Table:
 Date:
 Time:
 Weather:
@@ -35,6 +35,12 @@ Weather:
 1. Tally observations by hand on phone with stylus
 2. Tabulate into `data/data.csv`, one dated row per journey containing totals of **Dark** and **Bright**, and apparent weather conditions at time of observation
 3. Commit data to repo
+
+#### Example Digital Table:
+
+| Date | Time | Light Conditions | Weather | Dark Count | Bright Count |
+| 2026-10-12 | 8:45 | Daylight | Overcast | 28 | 13 |
+| 2026-10-13 | 18:00 | Twilight | Rain | 26 | 17 |
 
 ## Files
 
