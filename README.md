@@ -1,52 +1,74 @@
 # Do Londoners Prefer Dark Clothes?
 
-A Creative Coding project for **IN1007 Programming in Java** at City St George's University of London, inspired by *Dear Data* by Giorgia Lupi and Stefanie Posavec.
+A Creative Coding project for **IN1007 Programming in Java** at City St George's, University of London, inspired by *Dear Data* by Giorgia Lupi and Stefanie Posavec.
 
 ## The Question
 
-Having lived in London for many years, the impression is that most people wear dark clothes. But is this actually true, and does it change with weather or time of day? I will measure clothing choices of **Dark** vs **Bright**
+Having lived in London for many years, the impression is that most people wear dark clothes. But is this actually true, and does it change with weather or time of day? I will measure clothing choices of **Dark** vs **Bright**.
 
 ## Methods
 
-### Rules:
+### Rules
 
 To keep data consistent, the following rules are fixed for the entire project:
 
-**Colours** are discriminated via eyeball, along a pseudo-HSV system: considered **Dark** if value is eyeball-judged to be ≤ 60% along the **Value** axis, else considered **Bright.** For simplicity, **Hue** is not taken into consideration.
+**Colours** are discriminated via eyeball, along a pseudo-HSV system: considered **Dark** if value is eyeball-judged to be ≤ 60% along the **Value** axis, else considered **Bright**. For simplicity, **Hue** is not taken into consideration.
 
-### Observations:
+**Light Conditions** describe the outdoor light at the time of observation:
+- **Daylight**: the sun is up
+- **Twilight**: dawn or dusk
+- **Night**: after dark
 
-Observations will be made on fellow commuters on transit to and from university, or any other location travelled to. For **GDPR** compliance and to respect privacy, only **outermost layer** (coats/jackets/tops/etc) will be recorded - no photos or anything else that could identify an individual. 
+**Weather** uses a fixed set of words:
+- **Clear**: the sun shines through, even if there are clouds
+- **Overcast**: cloud cover with no sun getting through
+- **Rain**: it is raining
 
-Upon being seated, clothing colour of all present and observable commuters to be recorded, to avoid bias with eye-catching patterns, colours or designs. Passengers entering are counted, passengers leaving are not, to prevent accidental double-counting. 
+### Observations
 
-Individuals with no choice in clothing, e.g. students in uniform, bus drivers, police officers, uniformed staff such as shopworkers, not to be counted if outermost layer is a component of their uniform.
+Observations will be made on fellow commuters on transit to and from university, or any other location travelled to. For **GDPR** compliance and to respect privacy, only the **outermost layer** (coats/jackets/tops/etc.) will be recorded: no photos or anything else that could identify an individual.
 
-#### Example Tally Table:
+Upon being seated, the clothing colour of all present and observable commuters is recorded, to avoid bias towards eye-catching patterns, colours or designs. Passengers entering are counted, passengers leaving are not, to prevent accidental double-counting.
+
+Individuals with no choice in clothing, e.g. students in uniform, bus drivers, police officers and uniformed staff such as shopworkers, are not counted if their outermost layer is part of their uniform.
+
+#### Example Tally Table
+
 Date:
 Time:
+Light Conditions:
 Weather:
+
 | Dark | Bright |
 |---|---|
 | Tally marks go here | Tally marks go here |
 
-### Order of Operations:
+### Order of Operations
 
 1. Tally observations by hand on phone with stylus
-2. Tabulate into `data/data.csv`, one dated row per journey containing totals of **Dark** and **Bright**, and apparent weather conditions at time of observation
+2. Tabulate into `DearData100/data/data.csv`, one dated row per journey containing the light conditions, weather, and totals of **Dark** and **Bright**
 3. Commit data to repo
 
-#### Example Digital Table:
+#### Example Digital Table
 
 | Date | Time | Light Conditions | Weather | Dark Count | Bright Count |
-| 2026-10-12 | 8:45 | Daylight | Overcast | 28 | 13 |
+|---|---|---|---|---|---|
+| 2026-10-12 | 08:45 | Daylight | Overcast | 28 | 13 |
 | 2026-10-13 | 18:00 | Twilight | Rain | 26 | 17 |
+
+Dates are `YYYY-MM-DD` and times are 24-hour `HH:MM`.
 
 ## Files
 
-- `DearData100/` - the Processing Sketch
-- `data/data.csv` - the collected observations
+- `DearData100/` - the Processing sketch
+- `DearData100/data/data.csv` - the collected observations (Processing loads data from the sketch's own `data` folder)
 
 ## Progress
 
-Target: at least 100 individual data points, data point defined as a single tally mark
+Target: at least 100 individual data points, a data point being a single tally mark.
+
+As of 23 Oct 2026: **318 observations across 12 journeys**.
+
+## Use of AI
+
+Claude (Anthropic) was deployed as an advisor to explain concepts and review the methodology. All code is written and understood by me, unless otherwise disclosed as AI-generated.
