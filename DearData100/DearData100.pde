@@ -1,8 +1,15 @@
 // defines new resizeable array containing objects of "Journey" class
 ArrayList<Journey> journeys = new ArrayList<Journey>();
+// testing "Day" object calendar display
+Day testDay;
 
 void setup()
 {
+  size(1200,600);
+  
+  // set variables and instantiate for testDay
+  testDay = new Day(50,50);
+  
   // tabulate imported data, top row is header not data
   Table table = loadTable("data.csv", "header");
   
@@ -28,4 +35,13 @@ void setup()
   }
   // fetch total size of journeys array, print
   println("Journeys loaded: " + journeys.size());
+}
+
+void draw()
+{
+  // paper yellow background for sketch look
+  background(#F7EA9D);
+  
+  // draws testDay according to instantiated values and display instructions from Day Class
+  testDay.display();
 }
