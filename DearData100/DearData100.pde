@@ -25,36 +25,36 @@ void setup()
   boxSize = (step-gap);
   monthGap = (boxSize); // although same as boxSize, remains a seperate variable for human readability/understanding
   margin = (step); // althought same as margin, remains a sperate variable for human readability/understanding
-  
-  
+
+
   // sets timeframe for when calendar is to be drawn
-  LocalDate start = LocalDate.of(2026,10,12);
-  LocalDate end = LocalDate.of(2026,12,13);
-  
+  LocalDate start = LocalDate.of(2026, 10, 12);
+  LocalDate end = LocalDate.of(2026, 12, 13);
+
   // Sets simulation date to value defined in start variable above, defines variable "blockTop" to be used for gaps between months in calendar, sets current row and last column of calendar to be drawn at zero
   LocalDate date = start;
   blockLeft = margin;
   blockTop = (boxSize*1.5);
   int row = 0;
-  
+
   // While loop, walks through the dates, until the date reaches end date.
   while (!date.isAfter(end))
   {
     int col = date.getDayOfWeek().getValue() -1; //calendar uses 0 for first column, so day of week value must be -1
-    
-    
+
+
     if (date.getDayOfMonth() == 1) // if first day of new month
     {
       blockLeft = blockLeft + 7*(step) + monthGap; // if first day of new month, all the space to the left before planting new boxes is current gap plus move seven days to the right, plus a gap for space between months
       row = 0;
     }
-    
+    // in the days array, add new "Day" Class object using the parameters for placement as defined by the date being walked through
     days.add(new Day(blockLeft + col*(step), blockTop + row*(step), boxSize, date));
-    
+
     if (col == 6) row++;
     date = date.plusDays(1);
   }
-  
+
 
 
   // tabulate imported data, top row is header not data
@@ -82,6 +82,25 @@ void setup()
   }
   // fetch total size of journeys array, print
   println("Journeys loaded: " + journeys.size());
+
+  // associate Journey class objects with Day class objects
+  for (Journey j : journeys)
+  {
+    for (Day d : days)
+    {
+      if (d.date.equals(LocalDate.parse(j.date)))
+      {
+        d.dayJourneys.add(j);
+      }
+    }
+  }
+  println(days.get(0).dayJourneys.size()); // test: print how many Journeys associated with day zero
+
+  // test if given day has journey data
+  println(days.get(0).hasData());
+  
+  // test if given day is in future
+  println(days.get(0).isFuture());
 }
 
 void draw()
@@ -97,7 +116,7 @@ void draw()
   {
     d.display();
   }
-  
+
   // month headers, centred over the middle box of each month block
   fill(0);
   textSize(step);
@@ -105,5 +124,4 @@ void draw()
   text("October", (step*4.5), height/12);
   text("November", (step*12.5), height/12);
   text("December", (step*20.5), height/12);
-  
 }
