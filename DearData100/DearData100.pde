@@ -12,6 +12,9 @@ ArrayList<Day> days = new ArrayList<Day>();
 // initialize global variables
 float step, gap, boxSize, margin, monthGap, blockTop, blockLeft;
 
+// declare 24 images
+PImage[] scribbles = new PImage[24];
+
 void setup()
 {
   size(1200, 600);
@@ -24,7 +27,7 @@ void setup()
   gap = (step*0.12);
   boxSize = (step-gap);
   monthGap = (boxSize); // although same as boxSize, remains a seperate variable for human readability/understanding
-  margin = (step); // althought same as margin, remains a sperate variable for human readability/understanding
+  margin = (step); // althought same as step, remains a sperate variable for human readability/understanding
 
 
   // sets timeframe for when calendar is to be drawn
@@ -94,6 +97,13 @@ void setup()
       }
     }
   }
+  
+  // initialize scribbles images
+  for (int i = 0; i < scribbles.length; i++)
+  {
+    scribbles[i] = loadImage("scribbles/scribble" + i + ".png");
+  }
+  
   println(days.get(0).dayJourneys.size()); // test: print how many Journeys associated with day zero
 
   // test if given day has journey data
@@ -101,6 +111,9 @@ void setup()
   
   // test if given day is in future
   println(days.get(0).isFuture());
+  
+  // test day's combined avg between outbound and inbound journeys to get proportion for shading
+  println(days.get(0).dayProportionDark());
 }
 
 void draw()

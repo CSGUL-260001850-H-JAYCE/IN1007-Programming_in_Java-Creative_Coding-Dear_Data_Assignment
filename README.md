@@ -20,8 +20,8 @@ To keep data consistent, the following rules are fixed for the entire project:
 - **Night**: after dark
 
 **Weather** uses a fixed set of words:
-- **Clear**: the sun shines through, even if there are clouds
-- **Overcast**: cloud cover with no sun getting through
+- **Clear**: the sun shines through, even if there are clouds. During night, this means no precipitation
+- **Overcast**: cloud cover with no sun getting through. Not applicable during night
 - **Rain**: it is raining
 
 ### Observations
@@ -69,6 +69,11 @@ Target: at least 100 individual data points, a data point being a single tally m
 
 As of 23 Oct 2026: **318 observations across 12 journeys**.
 
+As of November: Some time before November, it became quicker/more convenient to type the numbers rather than draw tally marks. Data has been collected in this way so far.
+
 ## Use of AI
 
-Claude (Anthropic) was deployed as an advisor to explain concepts and review the methodology. All code is written and understood by me, unless otherwise disclosed as AI-generated.
+Claude (Anthropic) was deployed as an advisor to explain concepts, teach new syntax, and review code and methodology. All code is written and understood by me, unless otherwise disclosed as AI-generated. 
+- 24 scribbles for data visualisation were drawn manually by hand on a single file, Claude was then deployed to separate them into 24 equally sized images, and alter the lines to be more readable when resized
+- Claude suggested parameterising Day Class values via a boxSize variable, I expanded the parameterisation to parameterise boxSize, and most other measurements needed for the calendar layout, to be based off canvas width
+- New Syntax Claude taught: Table, tint(), import java.time.*, LocalDate, frameCount, this.
