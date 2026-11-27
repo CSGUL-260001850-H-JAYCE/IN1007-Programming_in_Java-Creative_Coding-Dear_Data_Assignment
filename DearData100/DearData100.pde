@@ -1,5 +1,8 @@
 import java.time.*;
 
+// simulated frozen date of 23/11/2026 in order to showcase future date rendering not matter when sketch is viewed
+LocalDate fakeToday = LocalDate.of(2026, 11, 23);
+
 // defines new resizeable array containing objects of "Journey" class
 ArrayList<Journey> journeys = new ArrayList<Journey>();
 
@@ -14,6 +17,13 @@ float step, gap, boxSize, margin, monthGap, blockTop, blockLeft;
 
 // declare 24 images
 PImage[] scribbles = new PImage[24];
+
+ZoomPanel zoom;
+
+PFont inkFree;
+
+int totalObservations = 0;
+
 
 void setup()
 {
@@ -97,24 +107,37 @@ void setup()
       }
     }
   }
-  
+
   // initialize scribbles images
   for (int i = 0; i < scribbles.length; i++)
   {
     scribbles[i] = loadImage("scribbles/scribble" + i + ".png");
   }
-  
+
   println(days.get(0).dayJourneys.size()); // test: print how many Journeys associated with day zero
 
   // test if given day has journey data
   println(days.get(0).hasData());
-  
+
   // test if given day is in future
   println(days.get(0).isFuture());
-  
+
   // test day's combined avg between outbound and inbound journeys to get proportion for shading
   println(days.get(0).dayProportionDark());
+  
+  zoom = new ZoomPanel();
+  
+  inkFree = createFont("Inkfree.ttf", 48);
+  textFont(inkFree);
+  
+  for (Journey j : journeys)
+  {
+    totalObservations = totalObservations + j.darkCount + j.brightCount;
+  }
 }
+
+
+
 
 void draw()
 {
@@ -137,4 +160,45 @@ void draw()
   text("October", (step*4.5), height/12);
   text("November", (step*12.5), height/12);
   text("December", (step*20.5), height/12);
+
+  Day hovered = null;
+
+  for (Day d : days)
+  {
+    if (d.hasData() && d.isMouseOver())
+    {
+      hovered = d;
+    }
+  }
+
+  // disappear instructions if mouseover on day with journey data
+  if (hovered==null)
+  {
+    textAlign(LEFT);
+    textSize(step*0.4);
+    text("Do Londoners prefer wearing dark clothes?", (step*0.5), height*0.4);
+    text("The hypothesis tested", (step*0.5), height*0.45);
+    text(totalObservations + " observations across " + journeys.size() + " journeys", step*0.5, height*0.5);
+    text("HSV 'Hue' not recorded, only HSV 'Value'", step*0.5, height*0.6);
+    text("'Value' over 60% counted as 'bright'", step*0.5, height*0.65);
+    text("Each shape shaded in the average HSV 'V' Value", step*0.5, height*0.75);
+    text("of the day's observations.", step*0.5, height*0.80);
+    textSize(step*0.8);
+    fill(#FF0522);
+    text("Mouse over any day with observations for a more in depth look", step*0.5, height*0.9);
+    fill(#FB24FF);
+    textSize(step);
+    text("Creative Coding, Dear Data", width*0.45, height*0.6);
+    fill(0);
+    textSize(step*0.4);
+    textAlign(CENTER);
+    text("(The simulated date for the sketch has been frozen at 23/11/2026 \n to showcase the method by which future dates are rendered)", step*17, height*0.65); 
+  }
+
+
+  // during mouseover
+  if (hovered!=null)
+  {
+    zoom.display(hovered);
+  }
 }

@@ -95,7 +95,7 @@ class Day
   boolean isFuture()
   {
     boolean isFuture = false;
-    if (this.date.isAfter(LocalDate.now()))
+    if (this.date.isAfter(fakeToday))
     {
       isFuture = true;
     }
@@ -114,4 +114,11 @@ class Day
     }
     return (float) totalDark/totalPeople;
   }
+  
+  // detect if mouseover
+  boolean isMouseOver()
+  {
+    return rectStartX <= mouseX && mouseX <= rectStartX+boxSize && rectStartY <= mouseY && mouseY <= rectStartY + boxSize;
+  }
+  
 }
